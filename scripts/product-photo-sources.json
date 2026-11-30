@@ -158,6 +158,29 @@
     "author": "Zdjęcie z katalogu Dine4Fit",
     "license": "Zdjęcie produktu — prawa zastrzeżone"
   },
+  "pizza-bunga-rio": {
+    "filename": "dish-pizza-bunga-rio.webp",
+    "title": "Pizza Bunga — Pizza Rio",
+    "url": "https://imageproxy.wolt.com/menu/menu-images/62c6a1e433f4785cdaaf5e9d/3a7d9a3e-d5c5-11f0-98f9-be5a663d79d0_f834de5b_9d04_4384_a395_6a8e7f00f99a",
+    "source": "https://wolt.com/pl/pol/wroclaw/restaurant/pizza-bunga-rdmiecie",
+    "author": "Pizza Bunga",
+    "license": "Zdjęcie z menu — prawa zastrzeżone"
+  },
+  "pizza-bunga-barcelona": {
+    "filename": "dish-pizza-bunga-barcelona.webp",
+    "title": "Pizza Bunga — Pizza Barcelona",
+    "url": "https://imageproxy.wolt.com/menu/menu-images/62c6a1e433f4785cdaaf5e9d/3aa58814-d5c5-11f0-98f9-be5a663d79d0_3c626e92_522e_4716_8cd9_2df0872a221e",
+    "source": "https://wolt.com/pl/pol/wroclaw/restaurant/pizza-bunga-rdmiecie",
+    "author": "Pizza Bunga",
+    "license": "Zdjęcie z menu — prawa zastrzeżone"
+  },
+  "roleski-table-mustard": {
+    "title": "Roleski — Musztarda delikatesowa stołowa 175 g",
+    "url": "https://a.allegroimg.com/original/059575/8decc8ee488abee63dc3773dcf99/Roleski-musztarda-stolowa-175g",
+    "source": "https://allegro.pl/produkt/roleski-musztarda-stolowa-175g-904f8cd4-9adf-429e-8c7a-e176a2c62727",
+    "author": "Zdjęcie z katalogu Allegro",
+    "license": "Zdjęcie produktu — prawa zastrzeżone"
+  },
   "danio-cream": {
     "title": "Danone - Danio o smaku śmietankowym 4 × 140 g",
     "url": "https://dodomku.pl/images/products_new/400x400/00060547.jpg?id=1563233421",

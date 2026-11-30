@@ -13,8 +13,8 @@ const favorite=id=>FAVORITE_FOODS.find(f=>f.id===`favorite:${id}`);
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
 const entry=(food,grams,day='2026-11-15')=>({id:`entry:${food.id}`,food,grams,day,meal:'lunch'});
 
-test('thirteen ready dishes are discoverable and have values for every tracked food nutrient',()=>{
-  assert.equal(HOMEMADE_FOODS.length,13);
+test('fifteen ready dishes are discoverable and have values for every tracked food nutrient',()=>{
+  assert.equal(HOMEMADE_FOODS.length,15);
   const foodKeys=NUTRIENT_FIELDS.filter(key=>!SUPPLEMENT_COMPONENT_KEYS.includes(key));
   for(const food of HOMEMADE_FOODS) {
     assert.equal(food.unit,'g');assert.equal(foodBasis(food),100);
@@ -36,6 +36,20 @@ test('thirteen ready dishes are discoverable and have values for every tracked f
   assert.equal(foodOptions('sernik krolewski')[0].id,get('cocoa-crumble-cheesecake').id);
   assert.equal(foodOptions('pomidorowka')[0].id,get('tomato-soup-noodles').id);
   assert.equal(foodOptions('lidlomix pomidorowa')[0].id,get('tomato-soup-noodles').id);
+});
+
+test('Pizza Bunga uses baked weights and offers whole and half pizzas at 24 cm and 32 cm',()=>{
+  const rio=get('pizza-bunga-rio'),barcelona=get('pizza-bunga-barcelona');
+  const baseKcal=364*2.5+884*.1+387*.05+105*.06+38*.75+299*1.25;
+  for(const [food,small,large,additions] of [
+    [rio,350,620,504*.55],
+    [barcelona,420,750,165*.95+265*.45+67*.45+27*.2],
+  ]) {
+    assert.equal(foodOptions(food.name.includes('Rio')?'pizza bunga rio':'pizza bunga barcelona')[0].id,food.id);
+    assert.deepEqual(food.servingSizes.map(s=>s.quantity),[small/2,small,large/2,large]);
+    near(scaleFood(food,large).kcal,baseKcal+additions);
+    near(scaleFood(food,large/2).kcal,(baseKcal+additions)/2);
+  }
 });
 
 test('zurek includes the cooked sausage, eggs, potatoes and cream in the finished soup portion',()=>{

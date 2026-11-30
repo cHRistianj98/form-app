@@ -861,5 +861,32 @@
     "license": "Zdjęcie produktu — prawa zastrzeżone",
     "licenseUrl": "",
     "changes": "Resized and converted to WebP. Original aspect ratio preserved."
+  },
+  "dish-pizza-bunga-rio": {
+    "image": "/foods/dish-pizza-bunga-rio.webp",
+    "title": "Pizza Bunga — Pizza Rio",
+    "author": "Pizza Bunga",
+    "source": "https://wolt.com/pl/pol/wroclaw/restaurant/pizza-bunga-rdmiecie",
+    "license": "Zdjęcie z menu — prawa zastrzeżone",
+    "licenseUrl": "",
+    "changes": "Resized and converted to WebP. Original aspect ratio preserved."
+  },
+  "dish-pizza-bunga-barcelona": {
+    "image": "/foods/dish-pizza-bunga-barcelona.webp",
+    "title": "Pizza Bunga — Pizza Barcelona",
+    "author": "Pizza Bunga",
+    "source": "https://wolt.com/pl/pol/wroclaw/restaurant/pizza-bunga-rdmiecie",
+    "license": "Zdjęcie z menu — prawa zastrzeżone",
+    "licenseUrl": "",
+    "changes": "Resized and converted to WebP. Original aspect ratio preserved."
+  },
+  "fav-roleski-table-mustard": {
+    "image": "/foods/fav-roleski-table-mustard.webp",
+    "title": "Roleski — Musztarda delikatesowa stołowa 175 g",
+    "author": "Zdjęcie z katalogu Allegro",
+    "source": "https://allegro.pl/produkt/roleski-musztarda-stolowa-175g-904f8cd4-9adf-429e-8c7a-e176a2c62727",
+    "license": "Zdjęcie produktu — prawa zastrzeżone",
+    "licenseUrl": "",
+    "changes": "Resized and converted to WebP. Original aspect ratio preserved."
   }
 }

@@ -7,6 +7,8 @@ import {favoriteSeleniumInfo} from './favoriteFoods.js';
 
 const RETENTION_URL='https://www.ars.usda.gov/ARSUserFiles/80400530/pdf/retn06.pdf';
 const PIZZA_URL='https://www.monsieur-cuisine.com/pl/recipe/pizza-wloska';
+const BUNGA_MENU={name:'Pizza Bunga – skład z menu',url:'https://www.pizzabungabunga.pl/menu'};
+const BUNGA_SIZES={name:'Pizza Bunga – rozmiary 24 i 32 cm',url:'https://wolt.com/pl/pol/wroclaw/restaurant/pizza-bunga-rdmiecie'};
 const NUTELLA_URL='https://www.nutella.com/pl/pl/produkty/krem/nutella';
 const TOMATO_SOUP_URL='https://www.monsieur-cuisine.com/pl/recipe/zupa-pomidorowa-z-makaronem-5';
 const CHEESECAKE_URL='https://aniagotuje.pl/przepis/sernik-krolewski';
@@ -30,6 +32,12 @@ const make=(id,name,rows,yieldGrams,extra)=>({
   id:`dish:${id}`,name,brand:'Domowa kuchnia',source:'Domowy szacunek',unit:'g',basisQuantity:100,
   image:`/foods/dish-${id}.webp`,...calculateDish(rows,yieldGrams),...extra,
 });
+const bungaPortions=(small,large)=>[
+  {label:`½ S · 24 cm (ok. ${small/2} g)`,quantity:small/2},
+  {label:`Cała S · 24 cm (ok. ${small} g)`,quantity:small},
+  {label:`½ L · 32 cm (ok. ${large/2} g)`,quantity:large/2},
+  {label:`Cała L · 32 cm (ok. ${large} g)`,quantity:large},
+];
 
 export function createHomemadeFoods(baseFoods,favoriteFoods) {
   const base=id=>{
@@ -73,11 +81,40 @@ export function createHomemadeFoods(baseFoods,favoriteFoods) {
   const butter=fillIngredientGaps(favorite('laciate-butter'),base('butter'));
   const pizzaFlour=fillIngredientGaps(favorite('basia-pizza-flour'),generic('flour'));
   const pizzaSauce=fillIngredientGaps(favorite('mutti-pizza-sauce'),generic('tomatoPuree'));
+  const bungaBase=[
+    part(excludingFiber(generic('flour')),250),part(zero,155),part(base('oil'),10),
+    part(generic('sugar'),5),part({...zero,salt:100},5),part(excludingFiber(generic('yeast')),6),
+    part({...excludingFiber(generic('tomatoPuree')),salt:.65},75),part(generic('mozzarella'),125,CHEESE_BAKED),
+  ];
+  const bungaNotes='Pizza Bunga. Wariant na tradycyjnym puszystym cieście. Dla pizzy L (32 cm) założono 250 g mąki pszennej, 155 g wody, 10 g oleju rzepakowego, po 5 g cukru i soli, 6 g świeżych drożdży, 75 g sosu pomidorowego i 125 g mozzarelli.';
+  const bungaSources=[BUNGA_MENU,BUNGA_SIZES,source('flour'),source('yeast'),source('tomatoPuree'),source('mozzarella'),fridaSource,retentionSource];
   const whiteSausage=fillIngredientGaps(
     {kcal:262,protein:11,carbs:2.7,fat:23,saturatedFat:9,sugars:.25,salt:1.8,fiber:0},
     generic('porkBratwurst'),
   );
   return [
+    make('pizza-bunga-rio','Pizza Rio – ciasto puszyste',[
+      ...bungaBase,part(generic('pepperoni'),55),
+    ],620,{
+      brand:'Pizza Bunga',source:'Szacunek receptury',
+      aliases:['pizza bunga rio','pizza amerykańska rio','pizza pepperoni','pizza salami pepperoni'],
+      servingSizes:bungaPortions(350,620),
+      estimateNotes:bungaNotes+' Na wierzch doliczono 55 g salami pepperoni. Przyjęto około 620 g gotowej pizzy L i 350 g dla S (24 cm), proporcjonalnie do powierzchni. Proporcje składników i masa po upieczeniu są szacunkowe. Jeśli znasz wagę swojej porcji, wpisz ją w gramach.',
+      recipeSources:[...bungaSources,source('pepperoni'),afcdSource('F006159','olej rzepakowy'),afcdLicense],
+    }),
+    make('pizza-bunga-barcelona','Pizza Barcelona – ciasto puszyste',[
+      ...bungaBase,part(generic('chickenRoasted'),95),part(generic('feta'),45,CHEESE_BAKED),
+      part(excludingFiber(generic('sweetCorn')),45),part(excludingFiber(generic('pickledJalapeno')),20),
+    ],750,{
+      brand:'Pizza Bunga',source:'Szacunek receptury',
+      aliases:['pizza bunga barcelona','pizza amerykańska barcelona','pizza kurczak feta kukurydza jalapeno'],
+      servingSizes:bungaPortions(420,750),
+      estimateNotes:bungaNotes+' Dodatki to 95 g pieczonej piersi kurczaka, 45 g fety, 45 g odsączonej kukurydzy i 20 g marynowanego jalapeño. Przyjęto około 750 g gotowej pizzy L i 420 g dla S (24 cm), proporcjonalnie do powierzchni. Rodzaj ciasta, gramatury i proporcje są założeniami. Jeśli znasz wagę swojej porcji, wpisz ją w gramach.',
+      recipeSources:[
+        ...bungaSources,source('chickenRoasted'),source('feta'),source('sweetCorn'),source('pickledJalapeno'),
+        mextSource('6_06245_8','biotyna zielonej papryki'),chickenBiotinSource,afcdSource('F006159','olej rzepakowy'),afcdLicense,
+      ],
+    }),
     make('zurek','Żurek z białą kiełbasą i jajkiem',[
       part(excludingFiber(generic('stock')),1000),
       part(excludingFiber(generic('ryeFlour')),50,FLOUR_BOILED),part(zero,450),

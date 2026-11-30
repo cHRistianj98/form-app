@@ -124,7 +124,7 @@ function FavoriteFoodsPanel({onSelect}) {
 }
 function HomemadeFoodsPanel({onSelect}) {
   return <section className="panel homemade-foods-panel">
-    <SectionTitle title="Twoje dania domowe" subtitle="Orientacyjne wartości na 100 g gotowego dania. Waż porcję razem z sosem, makaronem lub nadzieniem."/>
+    <SectionTitle title="Dania w katalogu" subtitle="Orientacyjne wartości na 100 g gotowego dania. Waż porcję razem z sosem, makaronem lub nadzieniem."/>
     <div className="food-list">{HOMEMADE_FOODS.map(food=><FoodRow key={food.id} food={food} onClick={onSelect}/>)}</div>
     <p className="muted-note">Proporcje składników i masa po przygotowaniu wpływają na wynik. Założenia znajdziesz po wybraniu dania; brakujące składniki pozostają nieznane.</p>
   </section>;

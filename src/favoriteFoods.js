@@ -2,6 +2,7 @@
 import {NUTRIENT_FIELDS,MINERAL_KEYS,VITAMIN_KEYS} from './nutrients.js';
 import {TEA_FOOD} from './tea.js';
 import genericEstimates from './genericFoodEstimates.json' with {type:'json'};
+import dishIngredients from './dishIngredients.json' with {type:'json'};
 const highProteinProxy=genericEstimates.foods['base:skyr'];
 const highProteinMicros=Object.fromEntries([...MINERAL_KEYS,...VITAMIN_KEYS]
   .filter(key=>highProteinProxy.nutrients[key]!=null).map(key=>[key,highProteinProxy.nutrients[key]]));
@@ -214,5 +215,15 @@ export const FAVORITE_FOODS = [
     estimateNotes:'Dane etykiety napoju czekoladowego przeliczono z objętości na masę opakowania (332 ml odpowiada 350 g). Energia całej butelki to 224 kcal według porcji z etykiety, a deklarowane 35 g białka to 10 g na 100 g. Błonnik oszacowano z 1,2% kakao. Mikroskładniki oszacowano z odtłuszczonego mleka czekoladowego UHT (pozycja 1108 w DTU Frida 6.1, CC BY 4.0). Wapń przyjęto z porównywalnego napoju Arla Protein, żelazo uwzględnia kakao (USDA 169593), a ekwiwalent niacyny dostosowano do wyższej zawartości białka.',
     aliases:['napój mleczny proteinowy czekolada','napój wysokobiałkowy czekoladowy','czekoladowe mleko proteinowe','high orotein','35 g białka','35g','160556'],
     servingSizes:[{label:'Cała butelka — 350 g',quantity:350},{label:'Pół butelki — 175 g',quantity:175}],
+  }),
+  labelled('roleski-table-mustard','Musztarda delikatesowa stołowa','Roleski — Lidl','g',127,4,16,4.6,{
+    source:'Etykieta i szacunek',
+    sourceUrl:'https://www.delikatesyemis.pl/firma-roleski-delikatesowa-musztarda-stolowa-175-g',
+    ...Object.fromEntries([...MINERAL_KEYS,...VITAMIN_KEYS,'fiber'].map(key=>[key,dishIngredients.yellowMustard.nutrients[key]])),
+    sugars:12,saturatedFat:.2,salt:2,biotin:24.7,
+    labelNote:'Słoik 175 g (EAN 5901044003581). Zawiera gorczycę.',
+    estimateNotes:'Kalorie, makro, cukry, tłuszcze nasycone i sól odpowiadają etykiecie wariantu ze zdjęcia (532 kJ / 127 kcal na 100 g). Błonnik, witaminy i minerały oszacowano z tabeli musztardy żółtej USDA FoodData Central (172234). Biotyna pochodzi z wartości porównawczej dla musztardy gotowej (pozycja 17059 w publikacji „Biotin content table of select foods and biotin intake in Japanese”).',
+    aliases:['musztarda stolowa','musztarda lidl','musztarda roleski','5901044003581'],
+    servingSizes:[{label:'1 łyżeczka — ok. 5 g',quantity:5},{label:'10 g',quantity:10},{label:'1 łyżka — ok. 15 g',quantity:15}],
   }),
 ].map(fillFavoriteSelenium);

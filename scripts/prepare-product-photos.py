@@ -1,6 +1,5 @@
-"""Download product packshots and save local WebP assets. Requires Pillow.
+"""Download catalog photos and save local WebP assets. Requires Pillow.
 
-Nutrition values remain in src/favoriteFoods.js, sourced from the user's table.
 Run manually; the app build never depends on these external image services.
 """
 import concurrent.futures
@@ -24,9 +23,10 @@ credits = json.loads(credits_path.read_text(encoding='utf-8')) if credits_path.e
 
 def download(pair):
     key, source = pair
-    filename = 'fav-' + key + '.webp'
-    if '--missing' in sys.argv and (OUT / filename).exists() and 'fav-' + key in credits:
-        return 'fav-' + key, credits['fav-' + key]
+    filename = source.get('filename', 'fav-' + key + '.webp')
+    credit_key = Path(filename).stem
+    if '--missing' in sys.argv and (OUT / filename).exists() and credit_key in credits:
+        return credit_key, credits[credit_key]
     for attempt in range(3):
         try:
             if source.get('localPath'):
@@ -47,7 +47,7 @@ def download(pair):
     photo.thumbnail((480, 480), Image.Resampling.LANCZOS)
     photo.save(OUT / filename, 'WEBP', quality=86, method=6)
     print(filename + ': ' + str(photo.size), flush=True)
-    return 'fav-' + key, {
+    return credit_key, {
         'image': '/foods/' + filename, 'title': source['title'], 'author': source['author'],
         'source': source['source'], 'license': source['license'],
         'licenseUrl': source.get('licenseUrl', ''),

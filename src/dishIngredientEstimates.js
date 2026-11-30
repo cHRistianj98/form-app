@@ -45,6 +45,10 @@ const estimates={
   yeast:{biotin:60}, // Frida 319, fresh compressed yeast
   mozzarella:{biotin:1.5}, // Frida 97
   salami:{biotin:7}, // Frida 358
+  pepperoni:{biotin:7}, // Frida 358, salami as a proxy
+  feta:{biotin:1.5}, // Frida 1243
+  sweetCorn:{biotin:5.4}, // Frida 1820, frozen sweet corn as a proxy
+  pickledJalapeno:{biotin:1.6}, // MEXT 06245, green pepper as a proxy
   hazelnutSpread:{biotin:16,b3:1.86,fiber:3.7}, // AFCD F008777
   jam:{biotin:1.8}, // Frida 997, strawberry jam as a fruit jam proxy
   milkWhole:{biotin:1.55}, // Frida 6

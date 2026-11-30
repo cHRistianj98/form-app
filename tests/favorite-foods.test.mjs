@@ -18,7 +18,7 @@ test('seven selectable products retain the user table, including ml basis and th
     ['cincin-rose-zero','ml',22,0,5.3,0],
   ]);
   assert.equal(FAVORITE_FOODS[0].fatLessThan,true);
-  const otherSources=['favorite:lipton-earl-grey','favorite:guseppe-four-cheese','favorite:kania-mild-ketchup','favorite:lidl-mountain-wheat-rye-roll','favorite:danio-cream','favorite:pilos-sour-cream-12','favorite:pilos-cream-30','favorite:pilos-high-protein-chocolate-drink'];
+  const otherSources=['favorite:lipton-earl-grey','favorite:guseppe-four-cheese','favorite:kania-mild-ketchup','favorite:lidl-mountain-wheat-rye-roll','favorite:danio-cream','favorite:pilos-sour-cream-12','favorite:pilos-cream-30','favorite:pilos-high-protein-chocolate-drink','favorite:roleski-table-mustard'];
   assert.equal(FAVORITE_FOODS.filter(f=>!otherSources.includes(f.id)).every(f=>f.source==='Twoja tabela'),true);
 });
 
@@ -100,6 +100,16 @@ test('Pilos creams retain label macros and have estimates for every tracked food
     assert.match(food.estimateNotes,/Frida 6\.1/);
     for(const key of foodKeys) assert.ok(Number.isFinite(food[key])&&food[key]>=0,`${id}:${key}`);
   }
+});
+
+test('Roleski mustard uses the pictured label and has values for all food nutrients',()=>{
+  const [mustard]=foodOptions('musztarda roleski lidl');
+  assert.equal(mustard.id,'favorite:roleski-table-mustard');
+  assert.deepEqual([mustard.kcal,mustard.protein,mustard.carbs,mustard.fat,mustard.sugars,mustard.salt],[127,4,16,4.6,12,2]);
+  for(const key of NUTRIENT_FIELDS.filter(key=>!SUPPLEMENT_COMPONENT_KEYS.includes(key))) {
+    assert.ok(Number.isFinite(mustard[key])&&mustard[key]>=0,key);
+  }
+  assert.equal(scaleFood(mustard,5).kcal,6.35);
 });
 
 test('the mountain roll and chocolate drink have complete nutrition and scale to one roll and one bottle',()=>{
