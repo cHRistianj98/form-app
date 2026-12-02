@@ -144,6 +144,20 @@ export const FAVORITE_FOODS = [
     aliases:['parówki z indyka','parówki indycze','Pikok Pure','20902575'],
     servingSizes:[{label:'Całe opakowanie — 200 g',quantity:200}],
   }),
+  labelled('julka-sunflower-graham-roll','Grahamka ze słonecznikiem','Piekarnia Jul-Ka','g',336,11,50,8.8,{
+    source:'Dane produktu',sourceUrl:'https://www.espolem.pl/towar/bulka-grahamka-ze-slonecznikiem-70g-jul-ka/278929',
+    labelNote:'Wartości odżywcze dla grahamki Jul-Ka 70 g podane w karcie produktu Społem.',
+    fiber:6.3,sugars:1.7,saturatedFat:1.1,salt:1.2,defaultQuantity:70,
+    aliases:['bułka grahamka','julka','jul-ka','grahamka julka'],
+    servingSizes:[{label:'1 bułka — 70 g',quantity:70},{label:'½ bułki — 35 g',quantity:35}],
+  }),
+  labelled('julka-sunflower-spelt-bread','Chleb ciemny orkiszowy ze słonecznikiem','Piekarnia Jul-Ka','g',248,8.2,26,9,{
+    source:'Dine4Fit',sourceUrl:'https://www.dine4fit.pl/produkty/chleb-orkiszowy-ze-slonecznikiem-julka',
+    sugars:4.4,saturatedFat:1.4,salt:1.1,
+    aliases:['chleb orkiszowy','chleb ciemny orkiszowy','julka','jul-ka','chleb orkiszowy julka'],
+    servingSizes:[{label:'50 g',quantity:50},{label:'100 g',quantity:100}],
+    estimateNotes:'Dane odżywcze pochodzą z wpisu dla chleba orkiszowego ze słonecznikiem Julka w Dine4Fit. Katalog piekarni podaje nazwę i zdjęcie produktu.',
+  }),
   labelled('lidl-mountain-wheat-rye-roll','Bułka górska pszenno-żytnia','Lidl','g',247,8.5,48,1.5,{
     defaultQuantity:75,
     source:'Dane produktu i szacunek',sourceUrl:'https://listapromek.pl/produkty/2514-bulka-typu-gorskiego',

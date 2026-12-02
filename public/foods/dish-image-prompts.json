@@ -72,6 +72,14 @@
       "title": "Żurek z białą kiełbasą i jajkiem",
       "subject": "Polish sour rye soup with white sausage, hard-boiled egg and potatoes.",
       "prompt": "Use case: photorealistic-natural. Asset type: square food photograph for a dark navy Polish food diary catalogue. One centered ivory ceramic bowl of authentic Polish żurek, a pale cream-beige slightly opaque sour rye soup with tiny flecks of dried marjoram, two clearly visible hard-boiled egg halves with rich yellow yolks, visible slices of lightly colored Polish white sausage and a few irregular pieces of peeled potato. Tight 45-degree overhead framing with the complete bowl visible and clean margin on a plain dark charcoal navy tabletop. Soft natural side light, appetizing and homemade, recognizable at 64 pixels. No bread bowl, bacon pieces, garnish except a sparse sprinkle of marjoram, utensils, napkins, hands, people, text, logos or watermark."
+    },
+    {
+      "files": [
+        "/foods/dish-korean-chicken-soup-rice.webp"
+      ],
+      "title": "Zupa koreańska z kurczakiem i ryżem",
+      "subject": "Orange Korean-style chicken soup with red pepper and a side bowl of cooked Korean short-grain white rice.",
+      "prompt": "Create a photoreal food catalog thumbnail for a Polish nutrition app, square framing. Center an off-white scalloped soup bowl containing orange Korean-style chicken broth with visible chunks of cooked chicken and a few thin red pepper pieces, inspired by a home-cooked orange soup. Place a smaller plain white rice bowl just to its right holding glossy cooked short-grain white Korean rice. Both bowls fully visible close together, viewed at 55 degrees on a clean subtle warm off-white studio background, soft shadows, food fills most frame, natural and appetizing. No unrelated ingredients or side dishes, no scale, no text, no labels, no people, no graphics."
     }
   ]
 }

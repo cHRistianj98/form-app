@@ -23,7 +23,7 @@ MATCHES = {
     'salmonBaked':175168, 'milkWhole':172217, 'powderedSugar':169656,
     'ryeFlour':168886, 'porkBratwurst':171620, 'boiledEgg':173424, 'marjoram':170928,
     'pepperoni':174575, 'feta':173420, 'sweetCorn':169214, 'pickledJalapeno':170080,
-    'yellowMustard':172234,
+    'yellowMustard':172234, 'shortGrainRiceCooked':168932, 'redPepperCooked':170110,
 }
 with zipfile.ZipFile(ROOT/'.cache/usda-sr-legacy-2018.zip') as archive:
     def rows(filename):

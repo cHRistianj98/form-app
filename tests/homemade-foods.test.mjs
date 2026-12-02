@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {BASE_FOODS,FAVORITE_FOODS,HOMEMADE_FOODS,foodBasis,foodImage,foodNutrientLabel,foodOptions,resolveFoodNutrition,scaleFood} from '../src/foods.js';
 import {calculateDish} from '../src/dishNutrition.js';
+import {defaultFoodQuantity} from '../src/foodPortions.js';
 import {NUTRIENT_FIELDS,SUPPLEMENT_COMPONENT_KEYS} from '../src/nutrients.js';
 import {nutritionReport,sumNutrition,totalLabel} from '../src/nutritionStats.js';
 import {DEFAULT_PROFILE} from '../src/profile.js';
@@ -13,8 +14,8 @@ const favorite=id=>FAVORITE_FOODS.find(f=>f.id===`favorite:${id}`);
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
 const entry=(food,grams,day='2026-11-15')=>({id:`entry:${food.id}`,food,grams,day,meal:'lunch'});
 
-test('fifteen ready dishes are discoverable and have values for every tracked food nutrient',()=>{
-  assert.equal(HOMEMADE_FOODS.length,15);
+test('sixteen ready dishes are discoverable and have values for every tracked food nutrient',()=>{
+  assert.equal(HOMEMADE_FOODS.length,16);
   const foodKeys=NUTRIENT_FIELDS.filter(key=>!SUPPLEMENT_COMPONENT_KEYS.includes(key));
   for(const food of HOMEMADE_FOODS) {
     assert.equal(food.unit,'g');assert.equal(foodBasis(food),100);
@@ -22,7 +23,7 @@ test('fifteen ready dishes are discoverable and have values for every tracked fo
     assert.ok(food.estimateNotes.length>100&&food.estimateNotes.length<1800);
     for(const key of NUTRIENT_FIELDS) assert.ok(Object.hasOwn(food,key),`${food.id}:${key}`);
     for(const key of foodKeys) assert.ok(Number.isFinite(food[key])&&food[key]>=0,`${food.id}:${key}`);
-    assert.deepEqual(food.partialNutrients,[],food.id);
+    assert.deepEqual(food.partialNutrients,food.id==='dish:korean-chicken-soup-rice'?['biotin']:[],food.id);
     assert.equal(new Set(food.recipeSources.map(source=>source.url)).size,food.recipeSources.length,food.id);
     const bytes=readFileSync(new URL('../public'+food.image,import.meta.url));
     assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');
@@ -36,6 +37,16 @@ test('fifteen ready dishes are discoverable and have values for every tracked fo
   assert.equal(foodOptions('sernik krolewski')[0].id,get('cocoa-crumble-cheesecake').id);
   assert.equal(foodOptions('pomidorowka')[0].id,get('tomato-soup-noodles').id);
   assert.equal(foodOptions('lidlomix pomidorowa')[0].id,get('tomato-soup-noodles').id);
+});
+
+test('Korean chicken soup includes the assumed cooked rice in the default portion',()=>{
+  const dish=get('korean-chicken-soup-rice');
+  assert.equal(foodOptions('ryż koreański')[0].id,dish.id);
+  assert.equal(defaultFoodQuantity(dish),328.3);
+  assert.deepEqual(dish.servingSizes.map(portion=>portion.quantity),[328.3,164.15]);
+  const full=scaleFood(dish,328.3);
+  near(full.kcal,36*1.283+165*.65+28*.2+40*.1+884*.03+282*.02+130);
+  near(scaleFood(dish,164.15).potassium,full.potassium/2);
 });
 
 test('Pizza Bunga uses baked weights and offers whole and half pizzas at 24 cm and 32 cm',()=>{

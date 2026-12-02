@@ -888,5 +888,32 @@
     "license": "Zdjęcie produktu — prawa zastrzeżone",
     "licenseUrl": "",
     "changes": "Resized and converted to WebP. Original aspect ratio preserved."
+  },
+  "fav-julka-sunflower-graham-roll": {
+    "image": "/foods/fav-julka-sunflower-graham-roll.webp",
+    "title": "Piekarnia Jul-Ka — Grahamka ze słonecznikiem",
+    "author": "Piekarnia Jul-Ka",
+    "source": "https://piekarnia-julka.com.pl/katalog-produktow/bulka-grahamka",
+    "license": "Zdjęcie produktu — prawa zastrzeżone",
+    "licenseUrl": "",
+    "changes": "Zmniejszono do 480 px i skonwertowano do WebP."
+  },
+  "fav-julka-sunflower-spelt-bread": {
+    "image": "/foods/fav-julka-sunflower-spelt-bread.webp",
+    "title": "Piekarnia Jul-Ka — Chleb orkiszowy ze słonecznikiem",
+    "author": "Piekarnia Jul-Ka",
+    "source": "https://piekarnia-julka.com.pl/katalog-produktow/chleb-orkiszowy-ze-slonecznikiem-1",
+    "license": "Zdjęcie produktu — prawa zastrzeżone",
+    "licenseUrl": "",
+    "changes": "Zmniejszono do 480 px i skonwertowano do WebP."
+  },
+  "dish:korean-chicken-soup-rice": {
+    "image": "/foods/dish-korean-chicken-soup-rice.webp",
+    "title": "Zupa koreańska z kurczakiem i ryżem",
+    "author": "Wygenerowano dla aplikacji Forma przy użyciu imagegen",
+    "license": "Grafika wygenerowana AI",
+    "source": "/foods/dish-image-prompts.json",
+    "licenseUrl": "/foods/dish-image-prompts.json",
+    "changes": "Zmniejszono do 480 px i skonwertowano do WebP. Grafika poglądowa, nie zdjęcie rzeczywistej porcji."
   }
 }

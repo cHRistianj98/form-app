@@ -92,7 +92,28 @@ export function createHomemadeFoods(baseFoods,favoriteFoods) {
     {kcal:262,protein:11,carbs:2.7,fat:23,saturatedFat:9,sugars:.25,salt:1.8,fiber:0},
     generic('porkBratwurst'),
   );
+  const shortGrainRice=fillIngredientGaps(generic('shortGrainRiceCooked'),base('ricec'));
   return [
+    make('korean-chicken-soup-rice','Zupa koreańska z kurczakiem i ryżem',[
+      part(excludingFiber(generic('stock')),128.3),part(generic('chickenRoasted'),65),
+      part(excludingFiber(generic('redPepperCooked')),20),
+      part(excludingFiber(base('onion')),10,ONION_SAUTEED),
+      part(base('oil'),3),part(excludingFiber(generic('paprika')),2),
+      part(excludingFiber(shortGrainRice),100),
+    ],328.3,{
+      aliases:['zupa koreańska','koreańska zupa z kurczakiem','zupa z kurczakiem i ryżem','ryż koreański'],
+      defaultQuantity:328.3,
+      servingSizes:[{label:'Cała porcja — 328,3 g',quantity:328.3},{label:'Pół porcji — 164,15 g',quantity:164.15}],
+      estimateNotes:'Z odczytu wagi przyjęto 228,3 g zupy przy wytarowanej misce. Ryż oszacowano jako 100 g ugotowanego białego ryżu krótkoziarnistego. Na zupę przyjęto 128,3 g bulionu drobiowego, 65 g gotowej piersi kurczaka, 20 g gotowanej czerwonej papryki, 10 g cebuli, 3 g oleju rzepakowego i 2 g mielonej papryki jako przybliżenie przyprawy. Brakujące dane ryżu uzupełniono danymi ugotowanego białego ryżu długoziarnistego. Węglowodany podano bez błonnika. Wartości zależą od rzeczywistych proporcji, przypraw i zasolenia bulionu. Zważ zupę razem z ryżem. Przeliczenie na inną gramaturę zakłada te same proporcje.',
+      recipeSources:[
+        ...stockSources,source('chickenRoasted'),source('redPepperCooked'),source('paprika'),
+        source('shortGrainRiceCooked'),
+        {name:'USDA – ryż biały długoziarnisty, ugotowany bez soli',url:genericNutritionInfo(base('ricec')).url},
+        {name:'USDA – cebula surowa',url:'https://fdc.nal.usda.gov/food-details/170000/nutrients'},
+        afcdSource('F006159','olej rzepakowy'),mextSource('17_17079_6','biotyna papryki w proszku'),
+        fridaSource,retentionSource,
+      ],
+    }),
     make('pizza-bunga-rio','Pizza Rio – ciasto puszyste',[
       ...bungaBase,part(generic('pepperoni'),55),
     ],620,{

@@ -1400,5 +1400,67 @@
       "b3": 0.715
     },
     "partialNutrients": []
+  },
+  "shortGrainRiceCooked": {
+    "fdcId": 168932,
+    "description": "Rice, white, short-grain, cooked, unenriched",
+    "url": "https://fdc.nal.usda.gov/food-details/168932/nutrients",
+    "nutrients": {
+      "kcal": 130.0,
+      "protein": 2.36,
+      "carbs": 28.73,
+      "fat": 0.19,
+      "saturatedFat": 0.051,
+      "salt": 0.0,
+      "calcium": 1.0,
+      "iron": 0.2,
+      "potassium": 26.0,
+      "magnesium": 8.0,
+      "zinc": 0.4,
+      "vitaminC": 0.0,
+      "vitaminD": 0.0,
+      "b1": 0.02,
+      "b2": 0.016,
+      "b5": 0.397,
+      "b6": 0.059,
+      "folate": 2.0,
+      "b12": 0.0,
+      "b3": 0.85
+    },
+    "partialNutrients": []
+  },
+  "redPepperCooked": {
+    "fdcId": 170110,
+    "description": "Peppers, sweet, red, cooked, boiled, drained, without salt",
+    "url": "https://fdc.nal.usda.gov/food-details/170110/nutrients",
+    "nutrients": {
+      "kcal": 28.0,
+      "protein": 0.92,
+      "carbs": 6.7,
+      "fat": 0.2,
+      "fiber": 1.2,
+      "sugars": 4.39,
+      "saturatedFat": 0.029,
+      "salt": 0.005,
+      "calcium": 9.0,
+      "iron": 0.46,
+      "potassium": 166.0,
+      "magnesium": 10.0,
+      "zinc": 0.12,
+      "selenium": 0.3,
+      "vitaminC": 171.0,
+      "vitaminD": 0.0,
+      "vitaminE": 1.65,
+      "vitaminK": 5.1,
+      "b1": 0.059,
+      "b2": 0.03,
+      "b5": 0.079,
+      "b6": 0.233,
+      "folate": 16.0,
+      "b12": 0.0,
+      "vitaminA": 294.0,
+      "b3": 0.677
+    },
+    "partialNutrients": []
   }
 }
