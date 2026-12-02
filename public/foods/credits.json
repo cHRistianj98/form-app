@@ -943,6 +943,13 @@
     "licenseUrl": "",
     "changes": "Skadrowano przezroczyste marginesy, zmniejszono i skonwertowano do WebP."
   },
+  "fav-pilos-high-protein-strawberry-dessert": {
+    "image": "/foods/fav-pilos-high-protein-strawberry-dessert.webp",
+    "title": "Pilos High Protein — truskawka, wcześniejsze opakowanie 200 g",
+    "source": "https://dietonator.pl/produkty/serek-twarogowy-high-protein-o-smaku-truskawkowym-pilos",
+    "license": "Zdjęcie produktu — prawa zastrzeżone",
+    "changes": "Konwersja do WebP."
+  },
   "fav-pasibus-cziss": {
     "image": "/foods/fav-pasibus-cziss.webp",
     "title": "Pasibus — Cziss",

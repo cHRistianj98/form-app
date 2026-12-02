@@ -241,7 +241,7 @@ export const FAVORITE_FOODS = [
     aliases:['musztarda stolowa','musztarda lidl','musztarda roleski','5901044003581'],
     servingSizes:[{label:'1 łyżeczka — ok. 5 g',quantity:5},{label:'10 g',quantity:10},{label:'1 łyżka — ok. 15 g',quantity:15}],
   }),
-  labelled('pilos-high-protein-strawberry-dessert','Deser High Protein twaróg i jogurt, truskawka','Pilos — Lidl','g',67,12.4,3.3,0.4,{
+  labelled('pilos-high-protein-strawberry-dessert','Jogurt truskawkowy High Protein 25 g białka','Pilos — Lidl','g',67,12.4,3.3,0.4,{
     source:'Fitatu i szacunek',
     sourceUrl:'https://www.fitatu.com/catalog/pl/high-protein-deser-twarog-i-jogurt-truskawkowy--150724077',
     fiber:0.2,saturatedFat:0.3,sugars:3,salt:0.14,
@@ -249,10 +249,9 @@ export const FAVORITE_FOODS = [
     vitaminA:7.2,vitaminC:5.2,vitaminD:0.049,vitaminE:0.036,vitaminK:1.4,
     b1:0.025,b2:0.23,b3:2.3,b5:0.31,b6:0.048,biotin:1.3,folate:22,b12:0.48,
     defaultQuantity:200,
-    aliases:['pilos high protein truskawka','deser twaróg i jogurt truskawkowy','serek proteinowy truskawkowy','deser twarogowy truskawkowy','pilos 25 g białka'],
+    aliases:['pilos high protein truskawka','deser twaróg i jogurt truskawkowy','serek proteinowy truskawkowy','deser twarogowy truskawkowy','pilos 25 g białka','jogurt truskawkowy high protein 25g białka'],
     servingSizes:[{label:'Całe opakowanie — 200 g',quantity:200},{label:'Pół opakowania — 100 g',quantity:100}],
-    image:'/foods/strawberry.webp',imageFit:'cover',
-    imageNote:'Zdjęcie poglądowe truskawki.',
+    imageNote:'Zdjęcie wcześniejszej wersji truskawkowego opakowania 200 g.',
     labelNote:'Bez dodatku cukrów. Zawiera mleko.',
     estimateNotes:'Kalorie, makro, tłuszcze nasycone i błonnik pochodzą z wpisu Fitatu dla tego deseru 200 g. Cukry i sól przyjęto z opublikowanej etykiety wcześniejszego wariantu truskawkowego 200 g (Candy Pandas, 2023). Witaminy i minerały oszacowano według składu tego wariantu: 50% chudego twarogu, 40% produktu jogurtowego (w obliczeniach użyto skyru) i 7% truskawek. Źródło składu odżywczego: DTU Frida 6.1 (pozycje 307, 1693 i 1, CC BY 4.0). Do oszacowania B5 i biotyny w części jogurtowej użyto jogurtu 0,1% (1598), a dla witaminy K uwzględniono głównie truskawki.',
   }),
