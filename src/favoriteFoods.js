@@ -3,6 +3,7 @@ import {NUTRIENT_FIELDS,MINERAL_KEYS,VITAMIN_KEYS} from './nutrients.js';
 import {TEA_FOOD} from './tea.js';
 import genericEstimates from './genericFoodEstimates.json' with {type:'json'};
 import dishIngredients from './dishIngredients.json' with {type:'json'};
+import {RESTAURANT_FOODS} from './restaurantFoods.js';
 const highProteinProxy=genericEstimates.foods['base:skyr'];
 const highProteinMicros=Object.fromEntries([...MINERAL_KEYS,...VITAMIN_KEYS]
   .filter(key=>highProteinProxy.nutrients[key]!=null).map(key=>[key,highProteinProxy.nutrients[key]]));
@@ -240,4 +241,5 @@ export const FAVORITE_FOODS = [
     aliases:['musztarda stolowa','musztarda lidl','musztarda roleski','5901044003581'],
     servingSizes:[{label:'1 łyżeczka — ok. 5 g',quantity:5},{label:'10 g',quantity:10},{label:'1 łyżka — ok. 15 g',quantity:15}],
   }),
+  ...RESTAURANT_FOODS,
 ].map(fillFavoriteSelenium);

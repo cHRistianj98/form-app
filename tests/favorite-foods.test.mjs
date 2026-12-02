@@ -20,7 +20,30 @@ test('seven selectable products retain the user table, including ml basis and th
   assert.equal(FAVORITE_FOODS[0].fatLessThan,true);
   const otherSources=['favorite:lipton-earl-grey','favorite:guseppe-four-cheese','favorite:kania-mild-ketchup','favorite:lidl-mountain-wheat-rye-roll','favorite:danio-cream','favorite:pilos-sour-cream-12','favorite:pilos-cream-30','favorite:pilos-high-protein-chocolate-drink','favorite:roleski-table-mustard'];
   otherSources.push('favorite:julka-sunflower-graham-roll','favorite:julka-sunflower-spelt-bread');
+  otherSources.push('favorite:mcd-cheeseburger','favorite:mcd-jalapeno-burger','favorite:mcd-mcwrap-bacon-deluxe','favorite:pasibus-cziss');
   assert.equal(FAVORITE_FOODS.filter(f=>!otherSources.includes(f.id)).every(f=>f.source==='Twoja tabela'),true);
+});
+
+test('restaurant items preserve declared macros for one serving and scale nutritional estimates',()=>{
+  const rows=[
+    ['cheeseburger z maca','mcd-cheeseburger',120.5,[306,16,30,13]],
+    ['jalapeno burger z maca','mcd-jalapeno-burger',121,[303,14,28,14]],
+    ['mcwrap z bekonem','mcd-mcwrap-bacon-deluxe',261.5,[648,25,59,33]],
+    ['chessburger z pasibusa','pasibus-cziss',122,[342,13,27,20]],
+  ];
+  for(const [query,id,grams,macros] of rows) {
+    const [food]=foodOptions(query);
+    assert.equal(food.id,`favorite:${id}`);
+    assert.equal(defaultFoodQuantity(food),grams);
+    assert.deepEqual(food.servingSizes.map(portion=>portion.quantity),[grams,grams/2]);
+    const serving=scaleFood(food,grams);
+    for(const [i,key] of ['kcal','protein','carbs','fat'].entries()) {
+      assert.ok(Math.abs(serving[key]-macros[i])<1e-9);
+    }
+    assert.ok(serving.calcium>0);
+    assert.ok(serving.b12>0);
+    assert.equal(scaleFood(food,grams/2).calcium,serving.calcium/2);
+  }
 });
 
 test('portions scale per stated unit without treating ml as grams or recalculating labelled energy',()=>{

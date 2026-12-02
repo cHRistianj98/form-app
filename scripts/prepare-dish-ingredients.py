@@ -24,6 +24,10 @@ MATCHES = {
     'ryeFlour':168886, 'porkBratwurst':171620, 'boiledEgg':173424, 'marjoram':170928,
     'pepperoni':174575, 'feta':173420, 'sweetCorn':169214, 'pickledJalapeno':170080,
     'yellowMustard':172234, 'shortGrainRiceCooked':168932, 'redPepperCooked':170110,
+    'mcdCheeseburger':170320, 'beefPatty':174032,
+    'dillPickles':168558, 'mayonnaise':171009, 'processedCheese':171290,
+    'icebergLettuce':169248, 'tomatoRaw':170457, 'hotChiliSauce':171186,
+    'breadedChickenTenders':171514, 'cookedBacon':168322, 'honeyMustardDressing':171043,
 }
 with zipfile.ZipFile(ROOT/'.cache/usda-sr-legacy-2018.zip') as archive:
     def rows(filename):

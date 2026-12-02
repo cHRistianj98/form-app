@@ -915,5 +915,41 @@
     "source": "/foods/dish-image-prompts.json",
     "licenseUrl": "/foods/dish-image-prompts.json",
     "changes": "Zmniejszono do 480 px i skonwertowano do WebP. Grafika poglądowa, nie zdjęcie rzeczywistej porcji."
+  },
+  "fav-mcd-cheeseburger": {
+    "image": "/foods/fav-mcd-cheeseburger.webp",
+    "title": "McDonald’s — Cheeseburger",
+    "author": "McDonald’s Polska",
+    "source": "https://mcdonalds.pl/nasze-menu/burgery/cheeseburger/",
+    "license": "Zdjęcie produktu — prawa zastrzeżone",
+    "licenseUrl": "",
+    "changes": "Skadrowano przezroczyste marginesy, zmniejszono i skonwertowano do WebP."
+  },
+  "fav-mcd-jalapeno-burger": {
+    "image": "/foods/fav-mcd-jalapeno-burger.webp",
+    "title": "McDonald’s — Jalapeño Burger",
+    "author": "McDonald’s Polska",
+    "source": "https://mcdonalds.pl/nasze-menu/burgery/jalapeno-burger/",
+    "license": "Zdjęcie produktu — prawa zastrzeżone",
+    "licenseUrl": "",
+    "changes": "Skadrowano przezroczyste marginesy, zmniejszono i skonwertowano do WebP."
+  },
+  "fav-mcd-mcwrap-bacon-deluxe": {
+    "image": "/foods/fav-mcd-mcwrap-bacon-deluxe.webp",
+    "title": "McDonald’s — McWrap Bekon DeLuxe",
+    "author": "McDonald’s Polska",
+    "source": "https://mcdonalds.pl/nasze-menu/mcwrapy-i-salatki/mcwrap-bekon-deluxe/",
+    "license": "Zdjęcie produktu — prawa zastrzeżone",
+    "licenseUrl": "",
+    "changes": "Skadrowano przezroczyste marginesy, zmniejszono i skonwertowano do WebP."
+  },
+  "fav-pasibus-cziss": {
+    "image": "/foods/fav-pasibus-cziss.webp",
+    "title": "Pasibus — Cziss",
+    "author": "Pasibus",
+    "source": "https://pasibus.pl/menu/2pak/2pak-cziss-frytki/",
+    "license": "Zdjęcie produktu — prawa zastrzeżone",
+    "licenseUrl": "",
+    "changes": "Wykadrowano burgera ze zdjęcia zestawu, zmniejszono i skonwertowano do WebP."
   }
 }
