@@ -950,6 +950,35 @@
     "license": "Zdjęcie produktu — prawa zastrzeżone",
     "changes": "Konwersja do WebP."
   },
+  "fav-solevita-apple-orange-strawberry-juice": {
+    "image": "/foods/fav-solevita-apple-orange-strawberry-juice.webp",
+    "title": "Solevita — sok 100% jabłko, pomarańcza, truskawka",
+    "author": "Lidl",
+    "source": "https://www.lidl.pl/c/solevita/s10012719",
+    "license": "Zdjęcie produktu — prawa zastrzeżone",
+    "changes": "Wykadrowano właściwą butelkę, zmniejszono i skonwertowano do WebP."
+  },
+  "fav-milk-chocolate-praline-milk-filling": {
+    "image": "/foods/fav-milk-chocolate-praline-milk-filling.webp",
+    "title": "Millano — poglądowe zdjęcie świątecznych pralin mlecznych",
+    "source": "https://sklepmixum.erli.pl/produkt/millano-swiateczne-praliny-z-czekolady-mlecznej-siatka-150-g,364102083",
+    "license": "Zdjęcie produktu — prawa zastrzeżone",
+    "changes": "Skadrowano marginesy, zmniejszono i skonwertowano do WebP."
+  },
+  "fav-hochland-tost": {
+    "image": "/foods/fav-hochland-tost.webp",
+    "title": "Hochland — ser kremowy Tost w plastrach, 130 g",
+    "source": "https://www.frisco.pl/pid,106317/n,hochland-ser-kremowy-w-plastrach-tost/stn,product",
+    "license": "Zdjęcie produktu — prawa zastrzeżone",
+    "changes": "Skadrowano marginesy, zmniejszono i skonwertowano do WebP."
+  },
+  "fav-lays-oven-baked-grilled-paprika": {
+    "image": "/foods/fav-lays-oven-baked-grilled-paprika.webp",
+    "title": "Lay’s Oven Baked Grilled Paprika — 110 g, New Recipe",
+    "source": "https://wolt.com/pl/pol/poznan/venue/carrefour-solidarnosci/lay-s-oven-baked-pieczone-formowane-chipsy-ziemniaczane-o-smaku-grillowanej-papryki-110-g-itemid-d2ae963817c1fe3630b50521",
+    "license": "Zdjęcie produktu — prawa zastrzeżone",
+    "changes": "Wykadrowano opakowanie, zmniejszono i skonwertowano do WebP."
+  },
   "fav-pasibus-cziss": {
     "image": "/foods/fav-pasibus-cziss.webp",
     "title": "Pasibus — Cziss",
